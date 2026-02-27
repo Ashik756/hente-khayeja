@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import GoogleIcon from "@mui/icons-material/Google";
@@ -24,7 +24,7 @@ const HERO_BADGE_SX = { fontWeight: 700, fontSize: 12, letterSpacing: 0.8 };
 const HERO_TITLE_SX = { fontWeight: 700, fontSize: 18, lineHeight: 1.2, mt: 0.4 };
 const HERO_DESC_SX = { opacity: 0.9, mt: 0.4 };
 
-export default function RegisterPage() {
+function RegisterPageContent() {
   const router = useRouter();
   const toast = useToast();
   const searchParams = useSearchParams();
@@ -263,5 +263,13 @@ export default function RegisterPage() {
         </Box>
       </Box>
     </Box>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<Box sx={{ minHeight: "calc(100dvh - 64px)" }} />}>
+      <RegisterPageContent />
+    </Suspense>
   );
 }
