@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import GoogleIcon from "@mui/icons-material/Google";
 import {
@@ -24,11 +24,10 @@ const HERO_BADGE_SX = { fontWeight: 700, fontSize: 12, letterSpacing: 0.8 };
 const HERO_TITLE_SX = { fontWeight: 700, fontSize: 18, lineHeight: 1.2, mt: 0.4 };
 const HERO_DESC_SX = { opacity: 0.9, mt: 0.4 };
 
-function RegisterPageContent() {
+export default function RegisterPage() {
   const router = useRouter();
   const toast = useToast();
-  const searchParams = useSearchParams();
-  const nextPath = searchParams.get("next") || "/";
+  const [nextPath, setNextPath] = useState("/");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -36,6 +35,14 @@ function RegisterPageContent() {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get("next");
+    if (next) {
+      setNextPath(next);
+    }
+  }, []);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -263,13 +270,5 @@ function RegisterPageContent() {
         </Box>
       </Box>
     </Box>
-  );
-}
-
-export default function RegisterPage() {
-  return (
-    <Suspense fallback={<Box sx={{ minHeight: "calc(100dvh - 64px)" }} />}>
-      <RegisterPageContent />
-    </Suspense>
   );
 }
