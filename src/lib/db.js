@@ -1,7 +1,7 @@
 import { MongoClient } from "mongodb";
-import { getEnv } from "./env";
+import { getDbEnv } from "./env";
 
-const { MONGODB_URI, MONGODB_DB_NAME, NODE_ENV } = getEnv();
+const { MONGODB_URI, MONGODB_DB_NAME, NODE_ENV } = getDbEnv();
 
 const globalForMongo = globalThis;
 

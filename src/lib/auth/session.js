@@ -1,7 +1,7 @@
-import { getEnv } from "@/lib/env";
+import { getNodeEnv } from "@/lib/env";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/token";
 
-const { NODE_ENV } = getEnv();
+const { NODE_ENV } = getNodeEnv();
 
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 

@@ -1,7 +1,7 @@
 import { SignJWT, jwtVerify } from "jose";
-import { getEnv } from "@/lib/env";
+import { getAuthEnv } from "@/lib/env";
 
-const { JWT_SECRET } = getEnv();
+const { JWT_SECRET } = getAuthEnv();
 
 const encoder = new TextEncoder();
 const secretKey = encoder.encode(JWT_SECRET);
